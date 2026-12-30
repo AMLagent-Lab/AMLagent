@@ -87,3 +87,7 @@ The [model selection script](select_models.py) supports nine configurations, inc
 3. Open the generated HTML report and use the transaction numbers in `results/cases.json` to verify each transaction. Red nodes represent accounts flagged for review, and arrows indicate the direction of payment.
 
 
+
+## Citation
+
+Haoyuan Dong, Xiaobo Guo, Li Ma, and Peng Zhang. [AMLAgent: A Novel Large Language Model Agent for Anti-money Laundering](https://link.springer.com/chapter/10.1007/978-3-032-17313-3_46). *International Conference on Computational & Experimental Engineering and Sciences*, 2025.
