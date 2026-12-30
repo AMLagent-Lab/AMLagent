@@ -1,0 +1,14 @@
+# CPU environment tested with Python 3.14 on Linux
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.10.0+cpu
+torch-geometric==2.8.1
+smolagents[gradio,openai]==1.26.2
+gradio==6.34.0
+pandas
+scikit-learn
+xgboost-cpu
+networkx
+socksio
+lightgbm
+python-louvain
+-r requirements.txt

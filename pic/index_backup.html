@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洗钱风险报告</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #2c3e50;
+            padding: 2rem 1rem;
+            position: fixed;
+            left: 0;
+            top: 0;
+            color: white;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 1rem;
+        }
+
+        .nav-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            display: block;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: #34495e;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .text-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .text-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .image-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-container {
+            width: 100%;
+            height: auto;
+            min-height: 300px;
+            overflow: visible;
+            border-radius: 8px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #666;
+            font-size: 2.1rem;
+        }
+
+        .nav-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            display: block;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            font-size: 1.6rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: #34495e;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .text-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .text-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .image-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-container {
+            width: 100%;
+            height: auto;
+            min-height: 300px;
+            overflow: visible;
+            border-radius: 8px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .content-wrapper {
+                flex-direction: column;
+            }
+
+            .text-section,
+            .image-section {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <h2>洗钱风险报告</h2>
+        <ul class="nav-links" id="reportLinks"></ul>
+    </nav>
+
+    <main class="main-content">
+        <div id="reportContent" class="page active">
+            <h1 id="reportTitle"></h1>
+            <div class="content-wrapper">
+                <section class="text-section">
+                    <h2 id="reportSubtitle"></h2>
+                    <div id="reportText"></div>
+                </section>
+                <section class="image-section">
+                    <h2>异常结构</h2>
+                    <div class="image-container">
+                        <img id="reportImage" src="" alt="">
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let currentReportCount = 20; // 默认显示20个报告
+
+        function initializeSidebar() {
+            const reportLinks = document.getElementById('reportLinks');
+            reportLinks.innerHTML = '';
+
+            for (let i = 1; i <= currentReportCount; i++) {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#';
+                a.textContent = `风险报告${i}`;
+                a.onclick = () => loadReport(i);
+                if (i === 1) a.classList.add('active');
+                li.appendChild(a);
+                reportLinks.appendChild(li);
+            }
+        }
+
+        function loadReport(reportId) {
+            // 更新导航栏活动状态
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // 这里应该调用Python后端API获取报告数据
+            // 目前使用示例数据
+            const reportData = {
+                // title: `风险报告${reportId}：分散集中结构`,
+                subtitle: '洗钱风险分析',
+                content: [
+                    // "在本次反洗钱分析中，在2022-09-01至2022-09-10时间段，发现此子图涉及 8 个账户，总交易次数为 12 次，总交易金额达到 $556,587.38。",
+                    // '其中最活跃账户为账号 80CCC1960，其参与交易次数达到 6 次，占总交易次数的一半，显示出该账户在交易网络中的核心地位。其资金转入转出比例表现为极高的 24.0',
+                    // '最大资金账户为账号 8111CA220，总交易金额为 $376,936.06，占总交易金额的较大比例。该账户的单笔最大交易金额为 $57652.63，夜间交易占比为33.4%。非正常交易时段进行频繁操作是洗钱行为的典型特征之一。',
+                    // ' 在异常资金流动方面，纯出账账户（可能资金归集点）为账号 8111CA220，而纯入账账户（可能最终受益人）为账号 80CCC1960。这种资金单向流动的模式表明，资金可能通过账号 8111CA220',
+                    // ' 进行集中归集，随后利用其他账户转入账号 80CCC1960。这种模式符合洗钱行为中常见的分散聚合模型，即通过多个账户进行资金的拆分和归集，以掩盖资金的真实来源和去向。',
+                    '在2022-09-01至2022-09-18时间段，此网络涉及8个账户，共发生12笔交易，总金额达556,587.38元，平均交易金额为46,382.28元。最大单笔交易金额高达306,913.49元，最小交易金额为1,399.61元。',
+                    '其中账户803F63CA0的风险特征为：存在高比例跨行交易（96.3%）、高比例夜间交易（96.2%）、使用2种货币类型。账户8111CA220的风险特征为：涉及单日交易频繁、使用5种货币类型、涉及7家不同银行。账号 80CCC1960，的风险特征为极高资金转入转出比（24.0）。',
+                    '在异常资金流动方面，纯出账账户（可能资金归集点）为账号 8111CA220，而纯入账账户（可能最终受益人）为账号 80CCC1960。这种资金单向流动的模式表明，资金可能通过账号 8111CA220进行集中归集，随后利用其他账户转入账号 80CCC1960。这种模式符合洗钱行为中常见的分散聚合模型，即通过多个账户进行资金的拆分和归集，以掩盖资金的真实来源和去向。',
+                    // '建议措施：',
+                    // '1. 对高风险账户实施增强尽职调查。',
+                    // '2. 向相关监管机构报告可疑交易。',
+                    // '3. 暂停高风险账户的交易，进行深入调查。',
+                    // '4. 核实相关账户的实际控制人信息，追踪可疑资金流向。'
+                    // '在2022-09-01至2022-09-18时间段，该交易网络包含8个账户节点，共发生7笔交易，总金额高达1,200,286.27元，平均交易金额为171,469.47元，显示出单笔交易金额普遍较大。最大交易金额达到1,126,160.08元，表明存在大额资金快速转移的风险。',
+                    // '账户805A9CA20的风险特征为其跨行交易占比高达100%，夜间交易占比同样高达100%，显示出该账户在夜间频繁进行跨行交易，可能为了规避监管机构的日常监控。账户803425BE0的风险特征为跨行交易占比为63.5%，夜间交易占比高达81.7%，显示出其在夜间频繁进行跨行交易，且交易模式异常。账户80C356B30风险特征：交易网络中中心度最高的账户，该账户参与了全部7笔交易，且交易总额占整个网络的绝大部分。其出入金比例异常（10.96），此外，该账户涉及3家不同银行，并使用了2种不同货币，增加了资金流向的复杂性。',
+                    // '在异常资金流动方面，纯出账账户（可能资金归集点）为账号803425BE0，8024129E0， 80DB58CC0，80D601030，80D213A20而纯入账账户（可能最终受益人）为账号 805A9CA20，801F61E70，而账户80C356B30参与全部交易。这种资金流动的模式表明，该网络将资金集中转入80C356B30后，再转出到其他账户',
+                    // '建议立即对这些关键账户实施增强尽职调查，向相关监管机构报告可疑交易，并考虑暂停高风险账户的交易以进行深入调查。'
+                    // '在2022-09-01至2022-09-18时间段，该交易网络包含13个账户节点，共发生15笔交易，总金额为170,078.66元，平均交易金额为13,082.97元。最大交易金额达到68,984.01元，表明存在大额资金流动的风险。',
+                    // '其中账户806698470的风险特征为：交易网络中中心度最高的账户，参与了9笔交易，交易总额高达139,641.91元，占整个网络交易总额的绝大部分。其跨行交易占比高达81.4%，夜间交易占比33.8%，显示出该账户在短时间内频繁进行跨行和夜间交易。此外，该账户使用了3种不同货币，进一步增加了资金流向的复杂性。账户803C16F80的风险特征为：跨行交易占比高达100%，夜间交易占比99.5%，显示出该账户在夜间频繁进行跨行交易，可能为了规避监管机构的日常监控。账户80107B480的风险特征为：该账户的出入金比例异常（0.19），表明资金流动模式异常。其跨行交易占比高达70.7%，夜间交易占比30.6%。此外，该账户使用了2种不同货币，增加了资金流向的复杂性。',
+                    // '在异常资金流动方面，交易网络中仅发送方账户有6个，仅接收方账户有2个，混合角色账户有5个，可能存在资金集中后分散转移的模式,网络中还存在资金循环路径，这可能是洗钱的迹象。此外，多币种交易和跨银行交易的特征进一步增加了资金流向的复杂性，需要进一步审核。'
+                ]
+            };
+
+            // 更新页面内容
+            document.getElementById('reportTitle').textContent = reportData.title;
+            document.getElementById('reportSubtitle').textContent = reportData.subtitle;
+
+            const reportText = document.getElementById('reportText');
+            reportText.innerHTML = '';
+            reportData.content.forEach(text => {
+                const p = document.createElement('p');
+                p.textContent = text;
+                reportText.appendChild(p);
+            });
+
+            // 更新图片
+            const imagePath = reportId % 2 === 1 ? 'pic/new_graph.png' : 'pic/out_in_new.png';
+            document.getElementById('reportImage').src = imagePath;
+            document.getElementById('reportImage').alt = reportData.title;
+        }
+
+        // 初始化页面
+        window.onload = function () {
+            initializeSidebar();
+            loadReport(1);
+        };
+    </script>
+</body>
+
+</html>
