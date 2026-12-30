@@ -34,6 +34,29 @@ AMLagent supports anti-money laundering (AML) operations at payment institutions
 
 AMLagent coordinates the three agents. The public release supports tool calls by the Data Agent and provides independently reproducible workflows for model selection and report preparation. Model scores help prioritize accounts for review. After human review, staff submit reports in accordance with their institution’s requirements.
 
+## Research Highlights
+
+Chapter 4 of the AMLagent thesis evaluates three stages of suspicious transaction reporting. The figures below come from the thesis experiments. The [public release evaluation](datasets/README.md#evaluation-method) uses a separate dataset and model selection procedure.
+
+**Account detection (Table 4-6).** The Model Agent achieved the highest recall, F1 score, and AUC among the eight methods evaluated. Compared with LLM4HGNAS, the strongest individual model by F1, the Model Agent improved recall by **5.62 percentage points** and F1 by **6.19 points**.
+
+| Method | Precision (%) | Recall (%) | F1 (%) | AUC (%) |
+|---|---:|---:|---:|---:|
+| Model Agent | 96.80 | **71.17** | **79.14** | **98.45** |
+| XGBoost | 97.28 | 64.19 | 72.01 | 94.77 |
+| LightGBM | 95.29 | 64.50 | 71.94 | 98.34 |
+| Random Forest | **99.90** | 51.29 | 52.48 | 64.62 |
+| GCN | 99.45 | 55.28 | 66.79 | 77.35 |
+| GAT | 93.67 | 65.20 | 71.63 | 90.37 |
+| GraphSAGE | 99.24 | 58.05 | 64.25 | 75.93 |
+| LLM4HGNAS | 95.10 | 65.55 | 72.95 | 95.49 |
+
+**Feature engineering (Tables 4-3 and 4-4).** When the Data Agent received guidance on common money laundering indicators, XGBoost F1 rose from 61.24% to 72.01%. Extending feature refinement from five to ten rounds added just 0.06 percentage points, bringing F1 to 72.07%.
+
+**Ensemble selection (Table 4-7).** In a separate comparison of ensemble strategies, the Model Agent achieved 74.08% F1 versus 72.85% for standard stacking. Recall increased from 65.00% to 66.31%, while precision declined from 98.15% to 97.08%.
+
+**Patterns for review (Table 4-8).** The most frequent patterns among the suspicious subgraphs were fan-out transfers (38), circular transfers (33), and fan-in transfers (26). Another 15 subgraphs fell outside the eight predefined categories. The [sample reports](#sample-suspicious-transaction-reports) show how reviewers can examine these patterns alongside the underlying fund flows.
+
 ## Run the Demo
 
 Run the following commands in a Linux terminal. The basic demo uses synthetic data to show how to generate an illustrated report from a labeled transaction network.
