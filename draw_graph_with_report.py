@@ -8,7 +8,7 @@ from datetime import datetime
 
 def draw_graph_with_report(G, filtered_graph, analyzer=None):
     """
-    绘制子图并生成HTML报告
+    Draw subgraphs and generate an HTML report.
 
     参数：
     - G: 原始图

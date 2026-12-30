@@ -180,7 +180,7 @@ class ReportAnalyzer:
         return features
 
     def generate_risk_report(self, detail):
-        """生成风险分析报告"""
+        """Generate a risk analysis report"""
         nodes = detail['nodes']
         edges = detail['edges']
 

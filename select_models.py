@@ -1,4 +1,4 @@
-"""按账户分层留出验证集和测试集，在同一划分上比较候选模型。"""
+"""Compare candidate models on the same stratified account splits."""
 import argparse
 import json
 from pathlib import Path

@@ -19,7 +19,7 @@ def create_agent():
     return ToolCallingAgent(
         model=OpenAIModel(**model_config()),
         tools=[get_columns, build_graph, calculate_features, evaluate_features],
-        name="反洗钱数据智能体",
+        name="AML_Data_Agent",
     )
 
 
@@ -29,14 +29,14 @@ class LocalPreview(GradioUI):
         import gradio as gr
         import pandas as pd
 
-        if "字段" in message or "列名" in message:
+        if "field" in message.lower() or "字段" in message or "列名" in message:
             result = get_columns("examples/demo.csv")
-        elif "特征" in message and (ROOT / "data/features.csv").is_file():
+        elif ("feature" in message.lower() or "特征" in message) and (ROOT / "data/features.csv").is_file():
             features = pd.read_csv(ROOT / "data/features.csv", nrows=0)
-            result = "已有账户特征表 data/features.csv 的列名：" + "、".join(features.columns)
+            result = "Columns in data/features.csv — " + ", ".join(features.columns)
         else:
-            result = "请输入「查看字段」。生成 data/features.csv 后可输入「查看特征」。自由对话需先配置 AML_API_BASE 和 AML_API_KEY。"
-        yield [gr.ChatMessage(role="assistant", content="**本地预览 · 未连接大模型**\n\n" + result)], session
+            result = "Enter “View fields”. Once data/features.csv exists, enter “View features”. Set AML_API_BASE and AML_API_KEY for free-form chat."
+        yield [gr.ChatMessage(role="assistant", content="**Local preview · No LLM connected**\n\n" + result)], session
 
 
 if __name__ == "__main__":
@@ -46,5 +46,5 @@ if __name__ == "__main__":
         ui = GradioUI(create_agent())
     else:
         ui = LocalPreview(create_agent)
-        ui.name = "反洗钱数据智能体 · 本地预览（未连接大模型）｜试试「查看字段」"
+        ui.name = "AML Data Agent · Local Preview (No LLM Connected) · Try “View fields”"
     ui.launch(server_name="127.0.0.1", server_port=7860, share=False)

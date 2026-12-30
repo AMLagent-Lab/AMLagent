@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-# 数据
+# Data
 iterations = [1, 2, 5, 10]
 precision = [99.50, 98.64, 97.28, 97.04]
 recall = [58.08, 60.19, 64.19, 64.20]

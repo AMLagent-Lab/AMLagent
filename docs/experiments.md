@@ -1,25 +1,25 @@
-# 智能体与扩展实验
+# Agents and Extended Experiments
 
-以下命令均从仓库根目录执行。请先创建并激活虚拟环境。
+Run the following commands from the repository root after creating and activating a virtual environment.
 
-### 数据智能体界面
+### Data Agent Interface
 
-在上述环境中安装扩展依赖。扩展环境按 Linux x86-64、Python 3.14 和 CPU 版 PyTorch 配置。
+Install the additional dependencies in the environment described above. The experiments use Linux x86-64, Python 3.14, and CPU-only PyTorch.
 
 ```bash
 python -m pip install -r requirements-agent.txt
 python run_agent_ui.py
 ```
 
-打开 <http://127.0.0.1:7860>。远程开发时在 VS Code 中转发 7860 端口。未配置模型时，输入「查看字段」可查看示例 CSV 列名。已有 `data/features.csv` 时还可输入「查看特征」。本地预览只支持这两项操作。
+Open <http://127.0.0.1:7860>. For remote development, forward port 7860 in VS Code. Without a model connection, enter `View fields` to see the sample CSV headers. If `data/features.csv` exists, enter `View features` to see the feature names. Local preview supports these two commands.
 
-如需让模型自主调用工具，在启动前设置环境变量 `AML_API_BASE`、`AML_API_KEY` 和 `AML_MODEL_ID`，使用支持工具调用的 OpenAI 兼容服务。可尝试输入「请调用 get_columns 查看 examples/demo.csv 的列名，并解释付款方和收款方字段」。请在隔离环境中使用合成或获准处理的数据。提示词和工具结果可能传给模型服务，工具可读写本地文件，请勿公开暴露界面。
+To enable model-driven tool calls, set `AML_API_BASE`, `AML_API_KEY`, and `AML_MODEL_ID` before launch. Use an OpenAI-compatible service that supports tool calls. Try “Call get_columns on examples/demo.csv and explain the payer and payee fields.” Use synthetic or authorized data in an isolated environment. Prompts and tool results may be sent to the model service. Tools can read and write local files, so keep the interface private.
 
-### 使用自备研究数据
+### Using Your Own Research Data
 
-1. 将授权使用的流水放到 `1Kvertices-100Kedges/HI-Small_Trans.csv`，列名参照 [demo.csv](../examples/demo.csv)。付款和收款账户分别使用 `Account` 和 `Account 1`。
-2. 创建 `data/` 目录。配置好模型服务后，在装有 Jupyter 的环境中使用同一 Python 内核运行 [test_smolagent.ipynb](../test_smolagent.ipynb) 前两个单元格。检查 `data/features.csv`、`data/nx_graph.pkl` 和 `data/th_graph.pkl` 是否来自同一数据集。工具会复用已有文件，切换数据集前请备份并隔离旧结果。
-3. 模型实验可查阅 [model_tool.py](../model_tool.py) 的 `get_supported_models()` 和 `run_experiment()`。请按计算资源选择模型，避免直接对大图运行所有模型。
-4. 使用匹配的交易表和本地可信的 NetworkX 图执行 `python generate_report.py`。图节点需包含 `Account` 与 `is_laundering` 属性。切勿加载来源不明的 pickle 文件。
+1. Place authorized transactions in `1Kvertices-100Kedges/HI-Small_Trans.csv`, following the headers in [demo.csv](../examples/demo.csv). Use `Account` for the payer and `Account 1` for the payee.
+2. Create the `data/` directory. Configure the model service, then run the first two cells of [test_smolagent.ipynb](../test_smolagent.ipynb) in the same Jupyter kernel. Check that `data/features.csv`, `data/nx_graph.pkl`, and `data/th_graph.pkl` come from the same dataset. The tools reuse existing files, so back up and separate previous results before switching datasets.
+3. See `get_supported_models()` and `run_experiment()` in [model_tool.py](../model_tool.py). Choose models that fit your computing resources and avoid running all models on large graphs at once.
+4. Run `python generate_report.py` with a trusted local NetworkX graph and the corresponding transaction table. Nodes must have `Account` and `is_laundering` attributes. Only load pickle files from trusted sources.
 
-[aml_graph.ipynb](../aml_graph.ipynb) 保留了早期探索实验，部分单元格依赖另行配置的 Neo4j、py2neo 和本地数据。数据和权重请见[实验资源](../datasets/README.md)。
+[aml_graph.ipynb](../aml_graph.ipynb) contains earlier exploratory experiments. Some cells require a separate Neo4j installation, py2neo, and local data. See [experiment resources](../datasets/README.md) for datasets and weights.

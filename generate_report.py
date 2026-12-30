@@ -22,7 +22,7 @@ def demo_graph(analyzer):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="生成交易网络风险分析报告")
+    parser = argparse.ArgumentParser(description="Generate a transaction network risk report")
     parser.add_argument("--demo", action="store_true", help="使用仓库自带的虚构交易")
     args = parser.parse_args()
     if args.demo:

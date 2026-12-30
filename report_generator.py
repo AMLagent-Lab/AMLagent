@@ -7,7 +7,7 @@ class ReportGenerator:
         self.pic_dir = os.path.join(self.base_dir, 'pic')
 
     def get_report_data(self, report_id):
-        """获取报告数据
+        """Retrieve report data
         Args:
             report_id (int): 报告ID
         Returns:

@@ -5,7 +5,7 @@ with open('data/nx_graph.pkl', "rb") as f:
 
 
 import matplotlib.pyplot as plt
-#根据连通分量绘制子图
+#Draw subgraphs by connected component.
 def find_components(G, min_nodes=5):
     """
     将图 G 按连通分量拆分，过滤掉节点数量少于 min_nodes 的子图

@@ -177,7 +177,7 @@ def get_columns(file_path: str) -> str:
     # Get the column names
     columns = data.columns.tolist()
 
-    return "包含以下列名" + str(columns )
+    return "Columns — " + str(columns )
 
 
 @tool

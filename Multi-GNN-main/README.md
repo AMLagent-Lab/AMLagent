@@ -1,6 +1,6 @@
 # Multi-GNN
 
-本目录是 AMLagent 收录的 [IBM Multi-GNN](https://github.com/IBM/Multi-GNN) 实验副本，附本地相对路径配置和[原始许可证](LICENSE)。请从本目录运行以下命令。HI-Small 流水可从 [AMLagent 数据页](../datasets/README.md) 下载。
+This directory contains the AMLagent copy of [IBM Multi-GNN](https://github.com/IBM/Multi-GNN), with relative paths for local use and the [original license](LICENSE). Run the following commands from this directory. Download HI-Small transactions from the [AMLagent datasets page](../datasets/README.md).
 
 This repository contains all models and adaptations needed to run Multi-GNN for Anti-Money Laundering. The repository consists of four Graph Neural Network model classes ([GIN](https://arxiv.org/abs/1810.00826), [GAT](https://arxiv.org/abs/1710.10903), [PNA](https://arxiv.org/abs/2004.05718), [RGCN](https://arxiv.org/abs/1703.06103)) and the below-described model adaptations utilized for financial crime detection in [Egressy et al.](https://arxiv.org/abs/2306.11586). Note that this repository solely focuses on the Anti-Money Laundering use case. This repository has been created for experiments in [Provably Powerful Graph Neural Networks for Directed Multigraphs](https://arxiv.org/abs/2306.11586) [AAAI 2024] and [Realistic Synthetic Financial Transactions for Anti-Money Laundering Models](https://arxiv.org/abs/2306.16424) [NeurIPS 2023].
 

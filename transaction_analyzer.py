@@ -9,7 +9,7 @@ class TransactionAnalyzer:
         self.df['Timestamp'] = pd.to_datetime(self.df['Timestamp'])
 
     def analyze_subgraph_transactions(self, node_accounts):
-        """分析子图中的交易数据"""
+        """Analyze transactions within the subgraph."""
         # 筛选子图内的交易
         mask = (self.df['Account'].isin(node_accounts)) & (self.df['Account 1'].isin(node_accounts))
         subgraph_df = self.df[mask].copy()

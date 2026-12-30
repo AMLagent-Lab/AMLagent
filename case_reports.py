@@ -1,4 +1,4 @@
-"""Group transaction evidence by flagged account and export review drafts."""
+"""Compile transaction evidence and draft a report for each flagged account."""
 import argparse
 import json
 from pathlib import Path

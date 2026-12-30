@@ -18,7 +18,7 @@ import lightgbm as lgb
 import pickle
 from torch_geometric.transforms import RandomLinkSplit,RandomNodeSplit
 # ------------------------------
-# 基础模型接口，所有模型均接收预先构造好的Data对象
+# Base model interface. All models accept a prebuilt Data object.
 # ------------------------------
 import os
 
