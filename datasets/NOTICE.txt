@@ -1,0 +1,17 @@
+IBM Transactions for Anti Money Laundering (AML)
+Data provider: IBM / Erik Altman (ealtman2019)
+https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml
+Paper: Altman et al., Realistic Synthetic Financial Transactions for Anti-Money Laundering Models, https://arxiv.org/abs/2306.16424
+Data license: Community Data License Agreement - Sharing - Version 1.0
+https://cdla.dev/sharing-1-0/ (see CDLA-Sharing-1.0.txt)
+
+Changes by AMLagent-Lab: the LI-Small and shorter HI research table use
+"Account 1" for the receiving account. The shorter HI table is a local
+working subset with reformatted values. Derived account features and
+graph files are project transformations, not original IBM tables.
+The full HI-Small file retains the duplicate Account header.
+These are simulated transactions. No internal annotation files are included.
+sample_features.csv is an AMLagent-Lab selection of 300 derived account
+records (50 labeled and 250 other accounts). sample_transactions.csv
+contains only transactions within that selection. The small sample is
+for testing software and does not preserve the population prevalence.

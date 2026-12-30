@@ -28,3 +28,6 @@ report_*.html
 pic/*
 !pic/index_backup.html
 !pic/create_line_chart.py
+results/
+!datasets/sample_*.csv
+/*.zip

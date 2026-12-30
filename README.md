@@ -1,22 +1,44 @@
 # AMLagent｜基于多智能体协同的支付反洗钱可疑交易报文生成系统
 
-AMLagent 面向支付机构的可疑交易复核工作，研究如何把分散在交易流水中的账户、金额、时间和资金去向整理成可核对的报文材料。项目沿用《基于自动化关系网络挖掘的反洗钱模型研究》第四章的设计，由数据智能体构建账户关系，模型智能体识别风险账户，分析智能体还原资金路径并解释可疑原因。
+[下载 51 份图文报文](https://github.com/AMLagent-Lab/AMLagent/releases/download/v1.0.0/assessment.zip) · [实验数据与模型权重](datasets/README.md) · [智能体实验](docs/experiments.md) · [查看结构化报文](examples/selection/case.json)
 
-**当前公开版本为研究原型。** 可离线生成含资金流向图的中文 HTML 风险分析报告，也可单独运行数据智能体实验。完整三智能体自动调度、监管报文字段映射、格式校验及报送尚未接入。报告供人工研判，不能直接用于监管报送或认定洗钱行为。
+支付机构复核可疑交易时，需要解释资金从哪里来、经过哪些账户、最终流向哪里。AMLagent 围绕这三个问题，将账户特征、模型评分与逐笔交易关联起来，生成包含**复核对象、资金流向、交易依据和关系图**的报文草稿。复核人员可以沿报文中的流水序号回查原始记录。
 
-## 一个可以复核的案例
+## 可疑交易报文实例
 
-[虚构交易样本](examples/demo.csv)包含 8 笔支付。01:02 至 01:06，A01 将 39,000 元分三笔转给 A02、A03 和 A04。三个账户随后向 A05 合计转入 38,700 元。01:22，A05 向 A06 转出 38,500 元。整条路径历时 20 分钟。
+**分散转出后集中归集**　下图展示 8 个账户之间的 12 笔交易。左侧说明交易规模、关键账户及异常行为，右侧用有向图还原资金路径。复核时可重点核对分散付款与后续归集之间的时间间隔、金额差异和账户关联。
 
-<img src="examples/graph.png" width="520" alt="资金由 A01 分至三个账户，再汇入 A05 并转至 A06">
+![论文图 4-6，分散与集中交易的文字分析及资金流向](docs/reports/figure-4-6.png)
 
-箭头表示付款方向，红色表示账户关联到样本中预先标记的交易。报告展示 6 个账户、7 笔交易。另 1 笔 A07 向 A08 的付款属于独立网络，未入选。报告中的累计支付额 116,200 元包含多次转手，同一笔资金可能重复计入，不能将其当作初始资金规模。
+<details>
+<summary>查看集中后分散转出的报文（图 4-5）</summary>
 
-**复核重点**　短时间内分散转出、集中归集再转出，值得结合交易用途、账户关系及业务凭证进一步查证。仅凭这组流水无法判断交易是否合法。
+![集中与分散结构的报文](docs/reports/figure-4-5.png)
 
-## 快速运行
+</details>
 
-在 Linux 终端执行以下命令。离线示例无需大模型密钥、模型权重、数据库或额外数据集。安装依赖时需要访问软件源。
+<details>
+<summary>查看归集、转出与环形交易并存的报文（图 4-7）</summary>
+
+![复杂交易结构的报文](docs/reports/figure-4-7.png)
+
+</details>
+
+以上三图摘自《基于自动化关系网络挖掘的反洗钱模型研究》第四章。另可[下载本版本生成的报文](https://github.com/AMLagent-Lab/AMLagent/releases/download/v1.0.0/assessment.zip)，解压后打开 `cases.html`，通过左侧目录切换账户。配套的 `cases.json` 保存结构化字段与关联流水序号。
+
+## 三类智能体如何协作
+
+| 任务 | 处理方法 | 交付结果 |
+|---|---|---|
+| 数据智能体 · 还原交易关系 | 汇总收支、时段、交易频次和跨行行为，以账户为节点、转账为有向边 | [账户特征与交易图](data_tools.py) |
+| 模型智能体 · 识别复核对象 | 比较树模型、图神经网络和异常检测模型，使用验证集选择模型及阈值 | [模型选择记录](examples/selection/selection.json)与账户评分 |
+| 分析智能体 · 编制报文 | 按账户回查收付双方，分币种统计金额，提取交易对手与时间线 | [图文报文和结构化草稿](case_reports.py) |
+
+论文采用 AMLagent 统一调度三个智能体。公开版本提供数据智能体工具调用和可独立复现的模型选择、报文编制流程。模型评分用于安排复核，报文经人工核查后再按机构要求办理后续报送。
+
+## 运行演示
+
+在 Linux 终端执行以下命令。基础演示使用合成样本，直接展示如何从已标记的交易网络生成图文报告。
 
 ```bash
 git clone https://github.com/AMLagent-Lab/AMLagent.git
@@ -27,41 +49,33 @@ python -m pip install -r requirements.txt
 python generate_report.py --demo
 ```
 
-终端应显示「找到 1 个符合条件的连通分量」。用浏览器打开根目录生成的 `report_日期_时间.html`。在 VS Code Remote SSH 中，右键下载该文件即可离线查看，关系图已嵌入文件。
+打开终端输出的 HTML 文件，查看 6 个账户之间的 7 笔交易。示例包含分散转出、归集和再次转出三个阶段。
 
-示例移除自环，筛选包含标记账户且规模为 5 至 20 个节点的弱连通分量，再按账户集合回查交易。筛选使用样本的 `Is Laundering` 标签。该示例验证报告生成流程，不衡量模型预测性能。
+## 选择模型并生成报文
 
-## 多智能体设计与代码对应
-
-| 角色 | 在协同流程中的职责 | 本仓库可运行或查阅的部分 |
-| --- | --- | --- |
-| AMLagent 调度 | 将任务分解为特征构建、风险识别和证据整理，协调各阶段结果 | 论文中的总体设计，公开代码按模块运行 |
-| 数据智能体 | 读取交易字段，提取账户特征，构建交易有向图 | [工具调用实验](test_smolagent.ipynb) 和 [四个数据工具](data_tools.py) |
-| 模型智能体 | 结合账户特征和网络结构，对账户评分并融合多模型结果 | [模型库](model_tool.py) 提供 XGBoost、LightGBM、GCN、GAT、GraphSAGE 等模型，Notebook 包含集成实验 |
-| 分析智能体 | 提取可疑子图，分析账户角色、时序和资金路径，整理风险依据 | [子图分析](get_report.py)、[交易统计与规则评分](transaction_analyzer.py)、[图文报告](draw_graph_with_report.py) |
-
-当前报告入口使用图节点已有标记、规则评分和文本模板。模型实验与报告生成分别运行。复现论文中的多模型决策时，还需核验模型预测与账户 ID 的对应关系，避免将原始标签当作预测结果。
-
-## 可选实验
-
-### 数据智能体界面
-
-在上述环境中安装扩展依赖。扩展环境按 Linux x86-64、Python 3.14 和 CPU 版 PyTorch 配置。
+扩展实验使用 Linux x86-64、Python 3.14 和 CPU 版 PyTorch。仓库内附 300 个账户的特征和 972 笔关联流水，可直接运行。
 
 ```bash
 python -m pip install -r requirements-agent.txt
-python run_agent_ui.py
+python select_models.py --list
+python select_models.py --models xgboost random_forest gcn \
+  --features datasets/sample_features.csv \
+  --transactions datasets/sample_transactions.csv
+python case_reports.py --transactions datasets/sample_transactions.csv
 ```
 
-打开 <http://127.0.0.1:7860>。远程开发时在 VS Code 中转发 7860 端口。未配置模型时，输入「查看字段」可查看示例 CSV 列名。已有 `data/features.csv` 时还可输入「查看特征」。本地预览只支持这两项操作。
+[模型选择程序](select_models.py) 支持 `xgboost`、`xgboost_1`、`random_forest`、`lightgbm`、`svm`、`gcn`、`gat`、`graphsage`、`dominant` 九组配置。可用 `--models` 指定候选组合。小样本用于验证流程，完整对照实验请使用 [HI-research 数据包](datasets/README.md)。
 
-如需让模型自主调用工具，在启动前设置环境变量 `AML_API_BASE`、`AML_API_KEY` 和 `AML_MODEL_ID`，使用支持工具调用的 OpenAI 兼容服务。可尝试输入「请调用 get_columns 查看 examples/demo.csv 的列名，并解释付款方和收款方字段」。请在隔离环境中使用合成或获准处理的数据。提示词和工具结果可能传给模型服务，工具可读写本地文件，请勿公开暴露界面。
+1. 在 `results/selection.json` 查看候选模型的验证集平均精度、选定模型与阈值。
+2. 在 `results/predictions.csv` 查看测试账户的评分和复核标记。
+3. 打开生成的 HTML，结合 `results/cases.json` 中的流水序号逐笔核对。图中红色节点为复核对象，箭头表示支付方向。
 
-### 使用自备研究数据
+## 复现实验结果
 
-1. 将授权使用的流水放到 `1Kvertices-100Kedges/HI-Small_Trans.csv`，列名参照 [demo.csv](examples/demo.csv)。付款和收款账户分别使用 `Account` 和 `Account 1`。
-2. 创建 `data/` 目录。配置好模型服务后，在装有 Jupyter 的环境中使用同一 Python 内核运行 [test_smolagent.ipynb](test_smolagent.ipynb) 前两个单元格。检查 `data/features.csv`、`data/nx_graph.pkl` 和 `data/th_graph.pkl` 是否来自同一数据集。工具会复用已有文件，切换数据集前请备份并隔离旧结果。
-3. 模型实验可查阅 [model_tool.py](model_tool.py) 的 `get_supported_models()` 和 `run_experiment()`。请按计算资源选择模型，避免直接对大图运行所有模型。
-4. 使用匹配的交易表和本地可信的 NetworkX 图执行 `python generate_report.py`。图节点需包含 `Account` 与 `is_laundering` 属性。切勿加载来源不明的 pickle 文件。
+本版本使用 IBM 合成流水研究子集，覆盖 **1,048,575 笔交易、429,508 个账户、644,713 条有向边**。在同一账户划分下，XGBoost 和随机森林的验证集平均精度分别为 0.2964 和 0.2661。程序选择 XGBoost，在 85,902 个测试账户中筛出 51 个复核对象，并生成 51 份报文草稿。
 
-[aml_graph.ipynb](aml_graph.ipynb) 保留了早期探索实验，部分单元格依赖另行配置的 Neo4j、py2neo 和本地数据。完整数据集、模型权重、历史报告、论文原文及服务凭据均不随仓库发布。
+| 测试集精确率 | 召回率 | F1 | 命中标记账户 | 误报 | 漏报 |
+|---:|---:|---:|---:|---:|---:|
+| 88.24% | 27.78% | 0.4225 | 45 | 6 | 117 |
+
+该结果来自本版本双模型对照实验。当前阈值下仍有较多标记账户未被检出，适合研究优先复核名单的筛选效果。详见[数据来源、评估口径与下载步骤](datasets/README.md)。

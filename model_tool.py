@@ -406,8 +406,7 @@ class GCNModel(BaseModel):
         self.model.train()
         data = data.to(self.device)
         optimizer = torch.optim.Adam(self.model.parameters(), lr=0.01)
-        #将特征归一化
-        X = F.normalize(data.x, p=2, dim=1)
+        X = data.x  # 由模型选择入口按训练集统计量统一标准化
         class_weights = torch.tensor([0.2,0.8], dtype=torch.float, device=self.device)
         criterion = nn.CrossEntropyLoss(class_weights)
         for epoch in range(100):

@@ -34,37 +34,41 @@ def draw_graph_with_report(G, filtered_graph, analyzer=None):
         # 生成风险分析报告
         risk_report = analyzer.generate_risk_report(node_accounts)
 
-        # 绘制图形
-        plt.figure(figsize=(9, 7))
-        pos = nx.spring_layout(subDG, seed=42)
-
-        # 根据is_laundering属性设置颜色
-        node_colors = [
-            'red' if subDG.nodes[node].get('is_laundering', 0) == 1 else 'blue'
-            for node in subDG.nodes()
-        ]
-
-        # 绘制节点和边
-        nx.draw_networkx_nodes(subDG, pos, node_color=node_colors, node_size=340, edgecolors='white', linewidths=1.5)
-        nx.draw_networkx_edges(
-            subDG, pos,
-            edge_color='#52667c', arrows=True, arrowstyle='-|>', arrowsize=22, width=1.7, node_size=400
-        )
-
-        # 添加标签
-        labels = {node: subDG.nodes[node].get('Account', '') for node in subDG.nodes()}
-        label_pos = {node: (x, y + 0.045) for node, (x, y) in pos.items()}
-        nx.draw_networkx_labels(subDG, label_pos, font_size=12, labels=labels,
-                                verticalalignment="bottom", font_weight="bold",
-                                bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
-
-        plt.axis('off')
-        image = io.BytesIO()
-        plt.savefig(image, format="png", bbox_inches="tight")
-        plt.close()
-        reports_and_images.append((risk_report, image.getvalue()))
+        reports_and_images.append((risk_report, draw_network(subDG)))
 
     return generate_html_report(reports_and_images)
+
+
+def draw_network(subDG):
+    # 绘制图形
+    plt.figure(figsize=(9, 7))
+    pos = nx.spring_layout(subDG, seed=42)
+
+    # 根据is_laundering属性设置颜色
+    node_colors = [
+        'red' if subDG.nodes[node].get('is_laundering', 0) == 1 else 'blue'
+        for node in subDG.nodes()
+    ]
+
+    # 绘制节点和边
+    nx.draw_networkx_nodes(subDG, pos, node_color=node_colors, node_size=340, edgecolors='white', linewidths=1.5)
+    nx.draw_networkx_edges(
+        subDG, pos,
+        edge_color='#52667c', arrows=True, arrowstyle='-|>', arrowsize=22, width=1.7, node_size=400
+    )
+
+    # 添加标签
+    labels = {node: subDG.nodes[node].get('Account', '') for node in subDG.nodes()}
+    label_pos = {node: (x, y + 0.045) for node, (x, y) in pos.items()}
+    nx.draw_networkx_labels(subDG, label_pos, font_size=12, labels=labels,
+                            verticalalignment="bottom", font_weight="bold",
+                            bbox=dict(facecolor="white", edgecolor="none", alpha=0.9))
+
+    plt.axis('off')
+    image = io.BytesIO()
+    plt.savefig(image, format="png", bbox_inches="tight")
+    plt.close()
+    return image.getvalue()
 
 
 def generate_html_report(reports_and_images):
@@ -82,8 +86,8 @@ def generate_html_report(reports_and_images):
     const links = document.getElementById("reportLinks");
     function showReport(i) {
         const report = reports[i];
-        document.getElementById("reportTitle").textContent = "风险报告 " + (i + 1);
-        document.getElementById("reportSubtitle").textContent = "交易网络风险分析";
+        document.getElementById("reportTitle").textContent = "可疑交易报文 " + (i + 1);
+        document.getElementById("reportSubtitle").textContent = "交易网络风险分析 · 待复核";
         const body = document.getElementById("reportText");
         body.replaceChildren();
         for (const line of report.text.split("\n").slice(1)) {
@@ -101,7 +105,7 @@ def generate_html_report(reports_and_images):
     reports.forEach((_, i) => {
         const link = document.createElement("a");
         link.href = "#reportContent";
-        link.textContent = "风险报告 " + (i + 1);
+        link.textContent = "可疑交易报文 " + (i + 1);
         link.onclick = () => showReport(i);
         links.appendChild(document.createElement("li")).append(link);
     });

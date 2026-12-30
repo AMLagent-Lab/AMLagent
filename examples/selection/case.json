@@ -1,0 +1,23 @@
+{
+  "account": "801B949C0",
+  "model": "xgboost",
+  "score": 0.9998996,
+  "threshold": 0.24931016564369202,
+  "start": "2022-09-03 13:24:00",
+  "end": "2022-09-04 03:24:00",
+  "received": {
+    "Euro": 7493.18
+  },
+  "paid": {
+    "Yen": 898438.49
+  },
+  "sender_count": 1,
+  "receiver_count": 1,
+  "status": "待人工复核",
+  "transaction_numbers": [
+    317698,
+    317699,
+    317701,
+    317702
+  ]
+}
