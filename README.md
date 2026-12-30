@@ -68,4 +68,6 @@ python case_reports.py --transactions datasets/sample_transactions.csv
 2. 在 `results/predictions.csv` 查看测试账户的评分和复核标记。
 3. 打开生成的 HTML，结合 `results/cases.json` 中的流水序号逐笔核对。图中红色节点为复核对象，箭头表示支付方向。
 
+## 图神经网络架构实验
 
+[Multi-GNN-main](Multi-GNN-main/) 收录了基于 [IBM Multi-GNN](https://github.com/IBM/Multi-GNN) 的独立实验模块，遵循 [Apache 2.0 许可证](Multi-GNN-main/LICENSE)。通过 `--model` 选择 GIN、GAT、PNA 或 RGCN，在交易有向图上比较不同架构。模型参数见 [model_settings.json](Multi-GNN-main/model_settings.json)，环境配置与训练步骤见 [实验说明](Multi-GNN-main/README.md)。

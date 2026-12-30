@@ -23,7 +23,13 @@ data/
 saved_models/
 1Kvertices-100Kedges/
 AntiMoneyLaunderingDetectionWithGNN-main/
-Multi-GNN-main/
+/Multi-GNN-main/*
+!/Multi-GNN-main/*.py
+!/Multi-GNN-main/README.md
+!/Multi-GNN-main/LICENSE
+!/Multi-GNN-main/env.yml
+!/Multi-GNN-main/model_settings.json
+!/Multi-GNN-main/data_config.json
 report_*.html
 pic/*
 !pic/index_backup.html
