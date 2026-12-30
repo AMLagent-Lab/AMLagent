@@ -1,4 +1,4 @@
-# AMLagent | A Multi-Agent System for Generating Suspicious Transaction Reports for Anti-Money Laundering in the Payments Sector
+# AMLagent | A Multi-Agent System for Generating Suspicious Transaction Reports for Anti-Money Laundering
 
 AMLagent supports anti-money laundering (AML) operations at payment institutions. It combines large language models, graph neural networks, and traditional machine learning in a framework where the Data Agent, Model Agent, and Analysis Agent work together. The system preprocesses transaction data, extracts account features, builds transaction graphs, and uses multiple models to identify suspicious accounts and unusual patterns of fund transfers. It analyzes transaction behavior and visualizes fund flows to produce illustrated reports that describe suspicious activity, explain the basis for risk assessments, and show the network of related transactions. These reports help payment institutions monitor suspicious transactions, assess risk, and meet regulatory reporting requirements.
 
