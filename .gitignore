@@ -1,3 +1,4 @@
+# Local environments, data, and generated artifacts
 .venv*/
 venv/
 __pycache__/

@@ -1,3 +1,4 @@
+# Additional dependencies for the data agent and model selection
 # CPU environment tested with Python 3.14 on Linux
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.10.0+cpu
