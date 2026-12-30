@@ -19,7 +19,7 @@ AMLagent 面向支付机构的可疑交易复核工作，研究如何把分散�
 在 Linux 终端执行以下命令。离线示例无需大模型密钥、模型权重、数据库或额外数据集。安装依赖时需要访问软件源。
 
 ```bash
-git clone https://github.com/Lonan-hua/AMLagent.git
+git clone https://github.com/AMLagent-Lab/AMLagent.git
 cd AMLagent
 python3 -m venv .venv
 source .venv/bin/activate
