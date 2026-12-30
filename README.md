@@ -9,14 +9,14 @@ AMLagent supports anti-money laundering (AML) operations at payment institutions
 ![Figure 4-6 from the thesis, showing a written analysis of disbursement and consolidation alongside a fund flow diagram](docs/reports/figure-4-6.png)
 
 <details>
-<summary>View the report on consolidation followed by disbursement (Figure 4-5)</summary>
+<summary>View the report on consolidation followed by disbursement (Figure 2)</summary>
 
 ![Report on consolidation and disbursement](docs/reports/figure-4-5.png)
 
 </details>
 
 <details>
-<summary>View the report combining consolidation, outgoing transfers, and circular transactions (Figure 4-7)</summary>
+<summary>View the report combining consolidation, outgoing transfers, and circular transactions (Figure 3)</summary>
 
 ![Report on a complex transaction network](docs/reports/figure-4-7.png)
 
@@ -68,6 +68,4 @@ The [model selection script](select_models.py) supports nine configurations, inc
 2. Open `results/predictions.csv` to see scores and review flags for accounts in the test set.
 3. Open the generated HTML report and use the transaction numbers in `results/cases.json` to verify each transaction. Red nodes represent accounts flagged for review, and arrows indicate the direction of payment.
 
-## Graph Neural Network Architecture Experiments
 
-[Multi-GNN-main](Multi-GNN-main/) contains a standalone experimental module based on [IBM Multi-GNN](https://github.com/IBM/Multi-GNN) and distributed under the [Apache License 2.0](Multi-GNN-main/LICENSE). Use `--model` to select GIN, GAT, PNA, or RGCN and compare architectures on directed transaction graphs. See [model_settings.json](Multi-GNN-main/model_settings.json) for model parameters and the [experiment guide](Multi-GNN-main/README.md) for environment setup and training instructions.
